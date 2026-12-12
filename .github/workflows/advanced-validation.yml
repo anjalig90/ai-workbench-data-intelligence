@@ -1,0 +1,43 @@
+name: Advanced intelligence validation
+on:
+  push:
+    paths:
+      - '.github/workflows/advanced-validation.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r public_demo/requirements.txt sentence-transformers
+      - run: |
+          PYTHONPATH=public_demo python - <<'PY'
+          from intelligence import business_data
+          from decision import query_business,forecast,anomalies,quality
+          from semantic import compare
+          from sentence_transformers import SentenceTransformer
+          from streamlit.testing.v1 import AppTest
+          import numpy as np
+          d=business_data()
+          sql,result,score=query_business("total revenue sales",d)
+          assert np.isclose(result.iloc[0,0],d.revenue.sum())
+          assert query_business("zzzz",d)[0] is None
+          f,e=forecast(d)
+          assert len(f)==30 and np.isfinite(e).all()
+          assert len(anomalies(d))==50
+          print("Quality:",quality(d))
+          print("Forecast MAE:",e.to_dict())
+          model=SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+          results=compare(model)
+          print(results.to_string(index=False))
+          print(results.groupby("method")[["top1","recall_at_3","reciprocal_rank","latency_ms"]].mean())
+          app=AppTest.from_file("public_demo/app.py",default_timeout=60).run()
+          for mode in ["Natural Language SQL","Forecasting","Anomaly Detection","Data Quality"]:
+              app.sidebar.radio[0].set_value(mode).run()
+              assert not app.exception
+              print("PASS",mode)
+          PY

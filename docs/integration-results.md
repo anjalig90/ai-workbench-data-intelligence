@@ -1,0 +1,3 @@
+# Verified integration results
+
+[GitHub Actions run 48910488627](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48910488627) completed successfully: 12 tests passed, all six Streamlit entry points passed initial smoke tests, real Hugging Face retrieval selected the expected passage, and Ollama Qwen 2.5 1.5B returned `4700 dollars.` for the synthetic sales question. The expected number was present. The answer did not contain a page citation; citation adherence and broader factual accuracy are not established. The test used prepared text excerpts, not an uploaded PDF. ChromaDB was added after this run and remains unverified.

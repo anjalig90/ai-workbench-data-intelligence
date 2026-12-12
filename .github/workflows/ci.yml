@@ -8,6 +8,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements-data.txt
-      - run: python -m pytest -q
-      - run: python -m compileall -q app.py engine.py analytics.py rag.py productivity.py evaluation.py pages
+      - run: pip install -r requirements-data.txt -r public_demo/requirements-api.txt -r requirements-rag.txt
+      - run: PYTHONPATH=.:public_demo python -m pytest -q
+      - run: python -m compileall -q app.py engine.py analytics.py rag.py productivity.py evaluation.py pages public_demo

@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import hashlib
 from engine import chat,profile
 try:
     from analytics import execute_query,sql_prompt
@@ -10,6 +11,10 @@ st.title('AI Data Analyst')
 st.caption('Upload data, generate SQL, review evidence and export results.')
 upload=st.file_uploader('Non-sensitive CSV or XLSX',type=['csv','xlsx'])
 if not upload: st.stop()
+fingerprint=hashlib.sha256(upload.getvalue()).hexdigest()
+if st.session_state.get('analyst_fingerprint')!=fingerprint:
+    for key in ('analyst_sql','analyst_result','analyst_evidence'): st.session_state.pop(key,None)
+    st.session_state.analyst_fingerprint=fingerprint
 if upload.size>10*1024*1024:
     st.error('Maximum upload: 10 MB'); st.stop()
 try:

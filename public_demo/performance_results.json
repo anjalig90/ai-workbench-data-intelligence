@@ -1,0 +1,83 @@
+{
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "processor": ""
+  },
+  "scope": "Warm sequential in-process CPU benchmark; no network or concurrent traffic",
+  "retrieval": {
+    "Embeddings": {
+      "top1": 0.8333333333333334,
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.8888888888888888,
+      "latency_ms": 31.006885000005962
+    },
+    "TF-IDF": {
+      "top1": 0.3333333333333333,
+      "recall_at_3": 0.3333333333333333,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 3.282694833326142
+    }
+  },
+  "forecast": {
+    "mae": {
+      "naive": 4345.383,
+      "weekly": 3912.0080000000003,
+      "rolling7": 3186.524571428571
+    },
+    "rmse": {
+      "naive": 5076.047463334375,
+      "weekly": 4766.337916430181,
+      "rolling7": 3998.9477113760136
+    },
+    "mape_percent": {
+      "naive": 46.023894879811756,
+      "weekly": 40.84068210009337,
+      "rolling7": 34.40263575775157
+    }
+  },
+  "api": {
+    "/health": {
+      "samples": 30,
+      "mean_ms": 2.549266100001546,
+      "p50_ms": 2.4868370000064033,
+      "p95_ms": 3.0298157499956337,
+      "sequential_ops_per_second": 392.26975951996286
+    },
+    "/metrics": {
+      "samples": 30,
+      "mean_ms": 6.630489566666142,
+      "p50_ms": 6.6023979999982885,
+      "p95_ms": 7.003781850001189,
+      "sequential_ops_per_second": 150.81842599185435
+    },
+    "/quality": {
+      "samples": 30,
+      "mean_ms": 10.422746166670057,
+      "p50_ms": 10.427473500001838,
+      "p95_ms": 10.660603499985655,
+      "sequential_ops_per_second": 95.94400400902097
+    },
+    "/search": {
+      "samples": 30,
+      "mean_ms": 5.2055900666649295,
+      "p50_ms": 5.147926499986966,
+      "p95_ms": 5.533763100000044,
+      "sequential_ops_per_second": 192.10118107526492
+    },
+    "/analytics": {
+      "samples": 30,
+      "mean_ms": 41.623793566667665,
+      "p50_ms": 41.42484899999488,
+      "p95_ms": 42.212511050020396,
+      "sequential_ops_per_second": 24.02472034170379
+    }
+  },
+  "sql_end_to_end": {
+    "samples": 30,
+    "mean_ms": 34.008856699999036,
+    "p50_ms": 33.83364699999447,
+    "p95_ms": 34.097123699996246,
+    "sequential_ops_per_second": 29.404105195927634
+  }
+}

@@ -1,0 +1,5 @@
+region,product,month,sales,orders
+East,A,2026-01,1200,12
+West,B,2026-01,900,9
+East,B,2026-02,1500,15
+West,A,2026-02,1100,11

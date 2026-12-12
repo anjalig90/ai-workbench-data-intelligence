@@ -25,3 +25,13 @@ st.download_button("Download sample data",df.to_csv(index=False),"sample.csv")
 st.subheader("Full local application")
 st.write("AI chat, PDF retrieval, reviewed SQL execution, productivity prompts, model comparison and evaluation.")
 st.markdown("[Source code and installation guide](https://github.com/anjalig90/ai-workbench-data-intelligence)")
+
+st.subheader("Verified AI example")
+st.caption("Recorded output from GitHub integration testing, not a live response.")
+with st.chat_message("user"):
+    st.write("What were total sales?")
+with st.chat_message("assistant"):
+    st.write("4700 dollars.")
+st.write("Model: Qwen 2.5 1.5B. Retrieved evidence: Total sales were 4700 dollars.")
+st.warning("The recorded answer was numerically correct but omitted its page citation.")
+st.markdown("[Inspect the actual integration test](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48910488627)")

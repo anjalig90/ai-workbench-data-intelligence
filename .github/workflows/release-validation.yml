@@ -1,0 +1,46 @@
+name: Enterprise release validation
+on:
+  push:
+    paths:
+      - '.github/workflows/release-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r public_demo/requirements-api.txt sentence-transformers
+      - run: PYTHONPATH=public_demo pytest -q public_demo/test_service.py
+      - run: |
+          PYTHONPATH=public_demo python - <<'PY'
+          from semantic import compare
+          from sentence_transformers import SentenceTransformer
+          from decision import forecast,quality
+          from intelligence import business_data
+          from pathlib import Path
+          import json
+          d=business_data()
+          results=compare(SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2"))
+          results.to_csv("public_demo/retrieval_results.csv",index=False)
+          _,errors=forecast(d)
+          Path("public_demo/validation_results.json").write_text(json.dumps({"forecast_mae":errors.to_dict(),"quality":quality(d),"transactions":len(d)},indent=2))
+          from streamlit.testing.v1 import AppTest
+          app=AppTest.from_file("public_demo/app.py",default_timeout=60).run()
+          for mode in app.sidebar.radio[0].options:
+              app.sidebar.radio[0].set_value(mode).run()
+              assert not app.exception,mode
+              print("PASS",mode)
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add public_demo/retrieval_results.csv public_demo/validation_results.json
+          git diff --cached --quiet || git commit -m "Publish measured retrieval and forecast benchmarks"
+          git pull --rebase
+          git push

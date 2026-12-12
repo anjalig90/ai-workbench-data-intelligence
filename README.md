@@ -51,3 +51,9 @@ Optional ChromaDB: `pip install -r requirements-vector.txt`. Public demo entry p
 ## Final deployment scope — zero additional cost
 
 The public application is the sample analytics demonstration (`public_demo/app.py`). No hosted conversational chatbot, external inference API, API key, paid GPU, or paid hosting is required. Local Ollama inference and document retrieval remain optional technical demonstrations on the user's own computer. The experimental `hf_space/` prototype is outside the supported release scope and should not be deployed. Recorded AI output in the public demo is explicitly labeled, not live inference. Public deployment URL has not yet been independently verified.
+
+## Enterprise upgrade
+
+[Public Streamlit showcase](https://ai-workbench-data-intelligence.streamlit.app/) · [Enterprise release guide](docs/enterprise-release.md)
+
+Includes 12,000 seeded synthetic transactions, interactive TF-IDF search, approved natural-language SQL, rolling forecast baselines, Isolation Forest screening, quality checks, measured semantic retrieval comparison and local FastAPI endpoints. The latest release validation is pending; no paid inference or hosted chatbot is required.

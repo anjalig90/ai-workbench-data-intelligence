@@ -1,0 +1,3 @@
+# AI Data Analyst
+
+Install `pip install -r requirements-data.txt`. Open AI Data Analyst in Streamlit. Upload a non-sensitive CSV or Excel file (10 MB, 100,000 rows maximum). Generate SQL with Ollama or enter SQL manually. Review before executing. SQLGlot restricts query shapes and functions; DuckDB disables external access. This is a local prototype, not a hardened multi-tenant SQL sandbox. Results are capped at 1,000 rows; AI summaries receive the first 20 rows. Download results as CSV. Do not expose this workspace to untrusted public users until resource isolation and upload handling are tested.

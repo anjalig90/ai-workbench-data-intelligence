@@ -1,0 +1,41 @@
+name: PDF and vector validation
+on:
+  push:
+    paths:
+      - '.github/workflows/vector-validation.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-vector.txt -r requirements-data.txt reportlab
+      - run: python -m pytest -q
+      - run: |
+          python - <<'PY'
+          from io import BytesIO
+          from reportlab.pdfgen import canvas
+          from rag import extract_chunks,retrieve
+          from vector_store import retrieve_chroma
+          from evaluation import citation_check
+          from sentence_transformers import SentenceTransformer
+          buf=BytesIO()
+          pdf=canvas.Canvas(buf)
+          pdf.drawString(50,700,'Total sales were 4700 dollars.')
+          pdf.showPage()
+          pdf.drawString(50,700,'Office closes on Sundays.')
+          pdf.save()
+          chunks=extract_chunks(buf.getvalue())
+          assert len(chunks)==2
+          model=SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
+          for backend in [retrieve,retrieve_chroma]:
+              evidence=backend('What were total sales?',chunks,model,k=1)
+              assert evidence[0]['page']==1
+              assert '4700' in evidence[0]['text']
+              assert citation_check('4700 dollars. Page 1',evidence)['unsupported_pages']==[]
+              print('PASS',backend.__name__,evidence)
+          PY

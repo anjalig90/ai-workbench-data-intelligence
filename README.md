@@ -47,3 +47,7 @@ Try [synthetic sample sales data](samples/sales.csv). Expected total sales: 4700
 - [Browser review](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48911096354): local chat and isolated sample demo rendered.
 
 Optional ChromaDB: `pip install -r requirements-vector.txt`. Public demo entry point: `public_demo/app.py`; see [deployment instructions](docs/public-demo.md). Public hosting is not yet deployed; sample demo does not run a live LLM. These small tests do not establish production readiness or general model accuracy.
+
+## Final deployment scope — zero additional cost
+
+The public application is the sample analytics demonstration (`public_demo/app.py`). No hosted conversational chatbot, external inference API, API key, paid GPU, or paid hosting is required. Local Ollama inference and document retrieval remain optional technical demonstrations on the user's own computer. The experimental `hf_space/` prototype is outside the supported release scope and should not be deployed. Recorded AI output in the public demo is explicitly labeled, not live inference. Public deployment URL has not yet been independently verified.

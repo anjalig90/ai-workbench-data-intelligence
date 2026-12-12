@@ -1,0 +1,2 @@
+-r requirements-rag.txt
+chromadb>=1,<2

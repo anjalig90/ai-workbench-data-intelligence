@@ -57,3 +57,47 @@ The public application is the sample analytics demonstration (`public_demo/app.p
 [Public Streamlit showcase](https://ai-workbench-data-intelligence.streamlit.app/) · [Enterprise release guide](docs/enterprise-release.md)
 
 Includes 12,000 seeded synthetic transactions, interactive TF-IDF search, approved natural-language SQL, rolling forecast baselines, Isolation Forest screening, quality checks, measured semantic retrieval comparison and local FastAPI endpoints. The latest release validation is pending; no paid inference or hosted chatbot is required.
+
+## Project objective
+
+Build a zero-cost applied AI decision-support platform that connects business analytics, information retrieval, local generative AI and measurable engineering validation. The goal is to turn structured transactions and unstructured policy documents into traceable answers, rather than merely demonstrate a chatbot.
+
+## Business and engineering questions answered
+
+| Area | Questions |
+|---|---|
+| Business intelligence | What are total revenue, direct cost and gross margin? How do revenue and margin vary by region and category? How does monthly revenue change? |
+| Conversational analytics | Which approved SQL query matches a supported business question? Can the returned result be reconciled with source transactions? |
+| Document intelligence | Which policy passage is relevant to a question? What page supports a local PDF answer? |
+| Retrieval evaluation | Does lexical or embedding retrieval rank the labeled relevant policy higher? What are top-1 accuracy, recall@3, reciprocal rank and latency? |
+| Forecasting | Which of yesterday, last-week and trailing-seven-day baselines has the lowest rolling one-step holdout MAE? |
+| Anomaly screening | Which transactions are unusual relative to the modeled feature distribution? |
+| Data quality | Are values missing, rows duplicated, quantities nonpositive, revenues negative or margins inconsistent? |
+| API engineering | Can bounded requests return reproducible metrics, policy evidence and approved query results? |
+
+## End-to-end workflow
+
+```mermaid
+flowchart TD
+ A[Seeded synthetic transactions] --> B[Pandas derivation and validation]
+ B --> C[Business dashboards]
+ B --> D[Approved SQLite queries]
+ B --> E[Forecast and anomaly screening]
+ F[Synthetic policy documents] --> G[TF-IDF retrieval]
+ F --> H[Local pretrained embeddings]
+ G --> I[Ranked retrieval evaluation]
+ H --> I
+ J[Local PDF documents] --> K[Page extraction and chunking]
+ K --> L[Embedding retrieval / optional ChromaDB]
+ L --> M[Local Ollama answer and citation checks]
+ C --> N[Streamlit showcase]
+ D --> N
+ E --> N
+ G --> N
+ I --> N
+ B --> O[Local FastAPI service]
+ G --> O
+ D --> O
+```
+
+The public showcase uses synthetic data and bounded queries. Semantic benchmark results are recorded from validation runs when available; local PDF processing and generative inference are separate. Forecasts are not long-horizon projections, anomaly scores are not fraud labels, and the small labeled retrieval benchmark does not establish production accuracy.

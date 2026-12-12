@@ -1,0 +1,35 @@
+name: Enterprise showcase validation
+on:
+  push:
+    paths:
+      - 'public_demo/**'
+      - '.github/workflows/enterprise-validation.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r public_demo/requirements.txt
+      - run: |
+          PYTHONPATH=public_demo python - <<'PY'
+          from intelligence import business_data,search,benchmark
+          from streamlit.testing.v1 import AppTest
+          import numpy as np
+          d=business_data()
+          assert len(d)==12000
+          assert np.allclose(d.revenue-d.cost,d.margin)
+          assert not d.isna().any().any()
+          assert search("refund unused products")[0][0]=="Returns policy"
+          assert search("zzzzzz")==[]
+          print(benchmark().to_string(index=False))
+          app=AppTest.from_file("public_demo/app.py").run()
+          assert not app.exception
+          for mode in ["Intelligent Search","Enterprise Analytics"]:
+              app.sidebar.radio[0].set_value(mode).run()
+              assert not app.exception
+              print("PASS",mode)
+          PY

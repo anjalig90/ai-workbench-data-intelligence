@@ -1,0 +1,32 @@
+name: Performance benchmarks
+on:
+  push:
+    paths:
+      - 'public_demo/*.py'
+      - '.github/workflows/performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-data.txt -r requirements-rag.txt -r public_demo/requirements-api.txt pytest-cov
+      - run: PYTHONPATH=.:public_demo python -m pytest -q --cov=engine --cov=analytics --cov=rag --cov=productivity --cov=evaluation --cov=public_demo --cov-report=json:public_demo/coverage_results.json
+      - run: PYTHONPATH=public_demo python public_demo/performance.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-performance
+          path: public_demo/*_results.json
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add public_demo/performance_results.json public_demo/coverage_results.json
+          git diff --cached --quiet || git commit -m "Publish measured performance and coverage"
+          git pull --rebase
+          git push

@@ -20,7 +20,7 @@ jobs:
       - name: Render application and public demo
         run: |
           streamlit run app.py --server.headless true --server.port 8501 > /tmp/app.log 2>&1 &
-          streamlit run demo.py --server.headless true --server.port 8502 > /tmp/demo.log 2>&1 &
+          streamlit run public_demo/app.py --server.headless true --server.port 8502 > /tmp/demo.log 2>&1 &
           for port in 8501 8502; do
             for i in $(seq 1 60); do curl -fsS http://localhost:$port/_stcore/health && break; sleep 1; done
             curl -fsS http://localhost:$port/_stcore/health
@@ -34,8 +34,11 @@ jobs:
               for port,name in [(8501,'local-chat'),(8502,'public-demo')]:
                   page.goto(f'http://localhost:{port}',wait_until='domcontentloaded',timeout=60000)
                   page.get_by_role('heading',name='✦ AI Workbench',exact=True).wait_for(timeout=60000)
+                  if port==8501:
+                      page.get_by_placeholder('Ask a question').wait_for(timeout=60000)
                   if port==8502:
                       page.get_by_text('$4,700',exact=True).wait_for(timeout=30000)
+                  page.wait_for_timeout(1500)
                   page.screenshot(path=f'docs/screenshots/{name}.png',full_page=True)
               browser.close()
           PY

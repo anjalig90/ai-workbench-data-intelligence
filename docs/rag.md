@@ -1,0 +1,3 @@
+# Document intelligence
+
+Install `pip install -r requirements-rag.txt` and launch `streamlit run app.py`. Open Document Intelligence in the sidebar. The first embedding model load downloads public model weights. PDF text is split with LangChain, embedded with Hugging Face Sentence Transformers, and ranked by cosine similarity in memory. Retrieved page excerpts are shown before local Ollama generation. No persistent vector database yet. Citations are model-generated and must be checked against the displayed evidence. Scanned PDFs, confidential uploads and public inference are outside this initial release.

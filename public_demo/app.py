@@ -5,8 +5,9 @@ st.set_page_config(page_title="AI Workbench",page_icon="✦",layout="wide")
 st.title("✦ AI Workbench")
 st.caption("Generative AI · Conversational analytics · Intelligent productivity")
 st.sidebar.caption("Portfolio edition | No live AI API, uploads or arbitrary SQL")
-mode=st.sidebar.radio("Explore",["Overview","AI Chat","Data Analyst","Document Intelligence","Productivity","Evaluation","Intelligent Search","Enterprise Analytics","Architecture"])
+mode=st.sidebar.radio("Explore",["Overview","AI Chat","Data Analyst","Document Intelligence","Productivity","Evaluation","Intelligent Search","Enterprise Analytics","Natural Language SQL","Forecasting","Anomaly Detection","Data Quality","Architecture"])
 from intelligence import business_data, search, benchmark
+from decision import query_business, forecast, anomalies, quality
 root=Path(__file__).parent.parent
 df=pd.read_csv(root/"samples/sales.csv")
 if mode=="Overview":
@@ -75,6 +76,32 @@ elif mode=="Enterprise Analytics":
     st.line_chart(data.groupby(data.date.dt.to_period("M").astype(str)).revenue.sum())
     st.dataframe(data.groupby("region")[["revenue","cost","margin"]].sum())
     st.download_button("Download filtered transactions",data.to_csv(index=False),"transactions.csv")
+elif mode=="Natural Language SQL":
+    st.subheader("Natural language to approved SQL")
+    st.caption("TF-IDF intent matching, not generative SQL. Only five fixed query templates execute.")
+    q=st.text_input("Business question",placeholder="Sales revenue by region")
+    if q:
+        sql,result,score=query_business(q,business_data())
+        if sql is None: st.warning("No supported intent matched.")
+        else:
+            st.caption(f"Intent similarity: {score:.3f}; verify the selected query.")
+            st.code(sql,language="sql")
+            st.dataframe(result)
+elif mode=="Forecasting":
+    st.subheader("Revenue forecasting baseline comparison")
+    st.caption("Synthetic daily revenue; rolling one-step forecasts over the final 30 days, not a 30-day future forecast.")
+    results,errors=forecast(business_data())
+    st.line_chart(results)
+    st.dataframe(errors.rename("MAE"))
+elif mode=="Anomaly Detection":
+    st.subheader("Isolation Forest transaction screening")
+    st.caption("Unsupervised ranking of unusual synthetic transactions, not confirmed fraud.")
+    if st.button("Run anomaly screening"):
+        st.dataframe(anomalies(business_data()))
+elif mode=="Data Quality":
+    st.subheader("Automated validation")
+    st.caption("Checks on generated synthetic transactions.")
+    st.dataframe(pd.DataFrame(list(quality(business_data()).items()),columns=["Rule","Failures"]))
 else:
     st.subheader("Architecture")
     st.code("Local Streamlit → Python → Ollama LLM\n                     → DuckDB / Pandas\n                     → PDF / LangChain / ChromaDB",language=None)

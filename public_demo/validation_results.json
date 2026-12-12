@@ -1,0 +1,15 @@
+{
+  "forecast_mae": {
+    "naive": 4345.383,
+    "weekly": 3912.0080000000003,
+    "rolling7": 3186.524571428571
+  },
+  "quality": {
+    "missing cells": 0,
+    "duplicate rows": 0,
+    "nonpositive units": 0,
+    "negative revenue": 0,
+    "margin reconciliation failures": 0
+  },
+  "transactions": 12000
+}

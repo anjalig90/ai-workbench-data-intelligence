@@ -1,0 +1,13 @@
+question,expected,method,top1,recall_at_3,reciprocal_rank,latency_ms
+Can I get my money back after sending an item back?,Returns policy,TF-IDF,0,0,0.0,5.85230199999387
+Can I get my money back after sending an item back?,Returns policy,Embeddings,1,1,1.0,56.58990300000255
+How quickly can my package arrive?,Shipping policy,TF-IDF,0,0,0.0,2.6121420000038142
+How quickly can my package arrive?,Shipping policy,Embeddings,1,1,1.0,39.95404699998062
+How much money remains after product expenses?,Margin definition,TF-IDF,1,1,1.0,2.5641999999947984
+How much money remains after product expenses?,Margin definition,Embeddings,0,1,0.3333333333333333,40.32133199999066
+How do we check for repeated transactions?,Data quality policy,TF-IDF,0,0,0.0,2.48883600002614
+How do we check for repeated transactions?,Data quality policy,Embeddings,1,1,1.0,40.41410199999973
+How should we measure predictions on unseen dates?,Forecasting policy,TF-IDF,0,0,0.0,2.537700000004861
+How should we measure predictions on unseen dates?,Forecasting policy,Embeddings,1,1,1.0,40.55854000000636
+When should we replenish stock?,Inventory policy,TF-IDF,1,1,1.0,2.4731529999826307
+When should we replenish stock?,Inventory policy,Embeddings,1,1,1.0,40.19513099999017

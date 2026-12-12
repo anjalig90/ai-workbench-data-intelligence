@@ -5,7 +5,8 @@ st.set_page_config(page_title="AI Workbench",page_icon="✦",layout="wide")
 st.title("✦ AI Workbench")
 st.caption("Generative AI · Conversational analytics · Intelligent productivity")
 st.sidebar.caption("Portfolio edition | No live AI API, uploads or arbitrary SQL")
-mode=st.sidebar.radio("Explore",["Overview","AI Chat","Data Analyst","Document Intelligence","Productivity","Evaluation","Architecture"])
+mode=st.sidebar.radio("Explore",["Overview","AI Chat","Data Analyst","Document Intelligence","Productivity","Evaluation","Intelligent Search","Enterprise Analytics","Architecture"])
+from intelligence import business_data, search, benchmark
 root=Path(__file__).parent.parent
 df=pd.read_csv(root/"samples/sales.csv")
 if mode=="Overview":
@@ -46,6 +47,34 @@ elif mode=="Evaluation":
     st.subheader("Verified engineering evidence")
     st.table(pd.DataFrame([["Automated tests","12/12 passed"],["Local workspace smoke tests","6/6 passed"],["Numeric model example","Correct"],["Model page citation","Missing"],["PDF retrieval","Passed"],["ChromaDB retrieval","Passed"]],columns=["Test","Recorded result"]))
     st.markdown("[Integration logs](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48910488627) · [Vector validation](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48911055150)")
+elif mode=="Intelligent Search":
+    st.subheader("Interactive policy retrieval")
+    st.caption("TF-IDF lexical retrieval over eight synthetic policies; not an LLM or semantic embedding search.")
+    q=st.text_input("Search business policies")
+    if q:
+        hits=search(q)
+        if not hits: st.info("No matching evidence.")
+        for title,body,score in hits:
+            st.markdown("**"+title+"**")
+            st.write(body)
+            st.caption(f"Cosine similarity: {score:.3f}")
+    results=benchmark()
+    st.metric("Illustrative retrieval top-1 accuracy",f"{results.correct.mean():.0%}")
+    st.dataframe(results,hide_index=True)
+elif mode=="Enterprise Analytics":
+    st.subheader("Enterprise transaction intelligence")
+    st.caption("12,000 reproducible synthetic transactions; not actual company performance.")
+    data=business_data()
+    regions=st.multiselect("Regions",sorted(data.region.unique()),default=sorted(data.region.unique()))
+    categories=st.multiselect("Categories",sorted(data.category.unique()),default=sorted(data.category.unique()))
+    data=data[data.region.isin(regions)&data.category.isin(categories)]
+    a,b,c=st.columns(3)
+    a.metric("Transactions",len(data))
+    b.metric("Revenue",f"${data.revenue.sum():,.2f}")
+    c.metric("Gross margin",f"${data.margin.sum():,.2f}")
+    st.line_chart(data.groupby(data.date.dt.to_period("M").astype(str)).revenue.sum())
+    st.dataframe(data.groupby("region")[["revenue","cost","margin"]].sum())
+    st.download_button("Download filtered transactions",data.to_csv(index=False),"transactions.csv")
 else:
     st.subheader("Architecture")
     st.code("Local Streamlit → Python → Ollama LLM\n                     → DuckDB / Pandas\n                     → PDF / LangChain / ChromaDB",language=None)

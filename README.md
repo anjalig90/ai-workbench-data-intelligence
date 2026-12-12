@@ -35,3 +35,15 @@ Try [synthetic sample sales data](samples/sales.csv). Expected total sales: 4700
 
 ## Validation and limitations
 [Application CI run](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48910286043) passed with analytics dependencies. This does not validate real LLM inference, embedding downloads, visual rendering or factual grounding. RAG uses in-memory retrieval rather than persistent ChromaDB. SQL validation is not a hardened multi-tenant sandbox. Public deployment is pending. No paid API required for local operation; hardware and internet for model downloads are needed. Use non-sensitive inputs only.
+
+## Verified release evidence
+
+![Local chat interface](docs/screenshots/local-chat.png)
+
+[Public demo screenshot](docs/screenshots/public-demo.png) · [Integration results](docs/integration-results.md)
+
+- [AI integration](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48910488627): 12 tests, six initial UI smoke tests, actual Qwen inference.
+- [PDF and vector validation](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48911055150): generated two-page PDF; both NumPy and ChromaDB retrieved the correct page.
+- [Browser review](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48911096354): local chat and isolated sample demo rendered.
+
+Optional ChromaDB: `pip install -r requirements-vector.txt`. Public demo entry point: `public_demo/app.py`; see [deployment instructions](docs/public-demo.md). Public hosting is not yet deployed; sample demo does not run a live LLM. These small tests do not establish production readiness or general model accuracy.

@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements-data.txt playwright
+      - run: pip install -r requirements-data.txt -r public_demo/requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
       - name: Render application and public demo
         run: |
@@ -40,6 +40,20 @@ jobs:
                       page.get_by_text('$4,700',exact=True).wait_for(timeout=30000)
                   page.wait_for_timeout(1500)
                   page.screenshot(path=f'docs/screenshots/{name}.png',full_page=True)
+              for mode in ['Enterprise Analytics','Intelligent Search','Natural Language SQL','Forecasting','Data Quality','Evaluation']:
+                  page.get_by_text(mode,exact=True).first.click()
+                  page.wait_for_timeout(2500)
+                  assert page.locator('[data-testid="stException"]').count()==0,mode
+                  page.screenshot(path='docs/screenshots/'+mode.lower().replace(' ','-')+'.png',full_page=True)
+              try:
+                  page.goto('https://ai-workbench-data-intelligence.streamlit.app/',wait_until='domcontentloaded',timeout=60000)
+                  page.get_by_text('Enterprise Analytics',exact=True).first.wait_for(timeout=60000)
+                  page.get_by_text('Enterprise Analytics',exact=True).first.click()
+                  page.get_by_text('12,000',exact=True).first.wait_for(timeout=30000)
+                  page.screenshot(path='docs/screenshots/hosted-enterprise.png',full_page=True)
+                  print('Hosted enterprise view verified')
+              except Exception as e:
+                  print('Hosted verification unavailable:',e)
               browser.close()
           PY
       - uses: actions/upload-artifact@v4

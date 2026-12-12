@@ -46,6 +46,16 @@ elif mode=="Productivity":
     st.caption("Reusable prompts for the local application; no generated response in this showcase.")
 elif mode=="Evaluation":
     st.subheader("Verified engineering evidence")
+    results_path=Path(__file__).parent/"retrieval_results.csv"
+    if results_path.exists():
+        measured=pd.read_csv(results_path)
+        st.caption("Recorded CI benchmark: six labeled paraphrases, not live embedding inference.")
+        summary=measured.groupby("method")[["top1","recall_at_3","reciprocal_rank","latency_ms"]].mean()
+        st.dataframe(summary)
+        st.bar_chart(summary[["top1","recall_at_3","reciprocal_rank"]])
+        st.dataframe(measured)
+    else:
+        st.info("Measured semantic benchmark awaiting release validation.")
     st.table(pd.DataFrame([["Automated tests","12/12 passed"],["Local workspace smoke tests","6/6 passed"],["Numeric model example","Correct"],["Model page citation","Missing"],["PDF retrieval","Passed"],["ChromaDB retrieval","Passed"]],columns=["Test","Recorded result"]))
     st.markdown("[Integration logs](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48910488627) · [Vector validation](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/runs/48911055150)")
 elif mode=="Intelligent Search":

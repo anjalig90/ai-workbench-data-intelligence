@@ -34,7 +34,17 @@ if st.button('Find evidence and answer',disabled=not(upload and question.strip()
                 st.write(c['text'])
         st.caption('Similarity is not a confidence score. Review the passages.')
         try:
-            st.write(chat(answer_messages(question,evidence),model))
+            answer=chat(answer_messages(question,evidence),model)
+            st.write(answer)
+            import re
+            cited={int(n) for n in re.findall(r'\bpage\s+(\d+)',answer,re.I)}
+            available={c['page'] for c in evidence}
+            if not cited:
+                st.warning('The model did not provide page citations. Verify the answer against the retrieved passages.')
+            elif cited-available:
+                st.warning(f'Unsupported page citations: {sorted(cited-available)}')
+            else:
+                st.caption('Cited pages match retrieved evidence. Factual support still requires review.')
         except Exception:
             st.warning('Evidence retrieved, but local Ollama inference is unavailable.')
     except Exception as e:

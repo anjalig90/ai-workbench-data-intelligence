@@ -21,6 +21,10 @@ jobs:
         run: |
           streamlit run app.py --server.headless true --server.port 8501 > /tmp/app.log 2>&1 &
           streamlit run demo.py --server.headless true --server.port 8502 > /tmp/demo.log 2>&1 &
+          for port in 8501 8502; do
+            for i in $(seq 1 60); do curl -fsS http://localhost:$port/_stcore/health && break; sleep 1; done
+            curl -fsS http://localhost:$port/_stcore/health
+          done
           mkdir -p docs/screenshots
           python - <<'PY'
           from playwright.sync_api import sync_playwright

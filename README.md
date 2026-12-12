@@ -6,6 +6,26 @@
 
 A local-first conversational AI prototype for business analytics, document intelligence and professional productivity. Built with Python, Streamlit, Ollama, LangChain text splitters, Hugging Face embeddings and DuckDB.
 
+## Performance Benchmarks & Validation
+
+| Metric | Measured result |
+|---|---:|
+| Synthetic transactions | 12,000 |
+| Semantic retrieval top-1 | 83.33% (5/6) |
+| TF-IDF top-1 | 33.33% (2/6) |
+| Semantic Recall@3 | 100% (6/6) |
+| Semantic MRR | 0.889 |
+| Mean embedding retrieval latency | 43.01 ms |
+| Mean TF-IDF retrieval latency | 3.09 ms |
+| Previous-day forecast MAE | 4,345.38 |
+| Rolling seven-day forecast MAE | 3,186.52 |
+| MAE reduction | 26.67% |
+| Synthetic quality rules passed | 5/5 |
+
+[Benchmark evidence](docs/final-benchmark.md) · [Automated performance workflow](https://github.com/anjalig90/ai-workbench-data-intelligence/actions/workflows/performance.yml) · [Benchmark source](public_demo/performance.py).
+
+The automated workflow measures mean/P50/P95 latency, sequential operations per second, end-to-end SQL latency, RMSE, MAPE and test coverage. Generated JSON reports are published after successful execution. Timing is environment-dependent; in-process API tests are not concurrent network load tests. Six retrieval questions do not establish general model accuracy.
+
 ## Workspaces
 | Workspace | Capability |
 |---|---|
